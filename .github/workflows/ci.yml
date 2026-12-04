@@ -1,0 +1,22 @@
+name: CI (Python 3.9 - 3.13 Matrix)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run zero-dependency unit tests
+        run: python -m unittest discover -v
+      - name: Smoke-test CLI payload & SVG generation
+        run: python vietqr_emv.py --bank TCB --account 19036495308011 --amount 49000 --memo "CI Smoke" --svg smoke.svg --verify
