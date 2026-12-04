@@ -55,6 +55,9 @@ python vietqr_emv.py --list-banks
 python -m unittest discover -v
 ```
 
+## AI Coding Agent Skill (`SKILL.md`)
+Includes a ready-to-use `SKILL.md` manifest for Claude Code, Codex, Cursor, and OpenCode so coding agents can generate, verify, and render offline VietQR EMVCo SVGs for 57 Vietnamese banks with zero dependencies.
+
 ---
 
 ## Free Web Tools Built with `vietqr-emv` (PayDesk Studio)
