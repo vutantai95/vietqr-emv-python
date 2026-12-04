@@ -81,6 +81,30 @@ class TestVietQrEmv(unittest.TestCase):
         self.assertEqual(len(m), 41)  # Version 6 = 41x41
         self.assertEqual(len(m[0]), 41)
 
+    def test_all_bank_bins_are_valid_6_digit_codes(self) -> None:
+        for code, (bin_code, _name) in BANK_BINS.items():
+            self.assertTrue(bin_code.isdigit() and len(bin_code) == 6, f"Invalid BIN for {code}: {bin_code}")
+
+    def test_large_amount_and_zero_amount_handling(self) -> None:
+        big = generate_vietqr_payload(bank="VCB", account_no="0011001234567", amount=50000000, memo="Hop dong T12")
+        self.assertTrue(verify_vietqr_crc(big))
+        self.assertEqual(decode_vietqr(big)["amount"], 50000000)
+        static_zero = generate_vietqr_payload(bank="VCB", account_no="0011001234567", amount=0)
+        self.assertTrue(verify_vietqr_crc(static_zero))
+        self.assertFalse(decode_vietqr(static_zero)["dynamic"])
+
+    def test_vietnamese_diacritics_and_whitespace_normalization(self) -> None:
+        payload = generate_vietqr_payload(
+            bank="ACB",
+            account_no=" 1234 5678 ",
+            amount=150000,
+            memo="Tiền điện nước phòng 302 - Đặng Ánh",
+        )
+        self.assertTrue(verify_vietqr_crc(payload))
+        decoded = decode_vietqr(payload)
+        self.assertEqual(decoded["account_no"], "12345678")
+        self.assertIn("Tien dien nuoc", decoded["memo"])
+
 
 if __name__ == "__main__":
     unittest.main()
