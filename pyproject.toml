@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vietqr-emv"
-version = "1.2.0"
-description = "Zero-dependency Pure Python EMVCo / Napas 247 VietQR payload generator, decoder & offline SVG QR renderer for 50+ Vietnamese banks"
+version = "1.2.1"
+description = "Zero-dependency Pure Python EMVCo / Napas 247 VietQR payload generator, decoder & offline SVG QR renderer for 57 Vietnamese banks"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
@@ -20,6 +20,11 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Office/Business :: Financial",
 ]
+
+[project.urls]
+Homepage = "https://vutantai95.github.io/paydesk-tools/tools/vietbulk/"
+Repository = "https://github.com/vutantai95/vietqr-emv-python"
+Issues = "https://github.com/vutantai95/vietqr-emv-python/issues"
 
 [project.scripts]
 vietqr-emv = "vietqr_emv:main"
